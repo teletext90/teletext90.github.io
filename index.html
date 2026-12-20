@@ -55,13 +55,20 @@
   a.z:hover, a.z:focus-visible { background: #fff; color: #000; text-shadow: none; outline: none; }
   a.z:hover b, a.z:hover i::before, a.z:focus-visible b, a.z:focus-visible i::before { color: #000; }
   footer a { text-decoration: underline; }
+  /* ---- Weihnachtszeit (1.12. bis 6.1.): Lichterkette und Pixelschnee ---- */
+  #kette span { animation: licht 1.6s steps(1) infinite; }
+  #kette span:nth-child(even) { animation-delay: -.8s; }
+  @keyframes licht { 50% { opacity: .25; text-shadow: none; } }
+  #schnee { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+  @media (prefers-reduced-motion: reduce) { #kette span { animation: none; } #schnee { display: none; } }
 </style>
 </head>
 <body>
 <main>
   <div class="l"><span>P101</span> <span class="fc">TELETEXT90</span>     <span id="hz" class="fy" aria-hidden="true">        </span></div>
   <h1><img class="logo" src="profilbild_t90.png" width="1024" height="1024" alt="teletext90"></h1>
-  <div class="l"> </div>
+  <div class="l" id="kette" aria-hidden="true"> <span class="fr">■</span> <span class="fg">■</span> <span class="fy">■</span> <span class="fc">■</span> <span class="fm">■</span> <span class="fr">■</span> <span class="fg">■</span> <span class="fy">■</span> <span class="fc">■</span> <span class="fm">■</span> <span class="fr">■</span> <span class="fg">■</span> <span class="fy">■</span> </div>
+  <canvas id="schnee" hidden aria-hidden="true"></canvas>
   <div class="l fc"> Was wäre, wenn …?</div>
   <div class="l"> Gedankenexperimente im</div>
   <div class="l"> Low-Poly-Look der 90er.</div>
@@ -89,6 +96,28 @@
   function zz(n) { return (n < 10 ? '0' : '') + n; }
   function uhr() { var t = new Date(); hz.textContent = zz(t.getHours()) + ':' + zz(t.getMinutes()) + ':' + zz(t.getSeconds()); }
   uhr(); setInterval(uhr, 1000);
+  /* Weihnachtszeit: nur vom 1.12. bis 6.1. */
+  var jetzt = new Date(), m = jetzt.getMonth(), kette = document.getElementById('kette');
+  if (!(m === 11 || (m === 0 && jetzt.getDate() <= 6))) { kette.innerHTML = ' '; return; }
+  var c = document.getElementById('schnee'), x = c.getContext('2d'), P, W, H, flocken = [];
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  c.hidden = false;
+  function mass() {                       // grobes Raster, damit der Schnee wie Blockgrafik fällt
+    P = Math.max(4, Math.round(innerWidth / 90));
+    W = c.width = Math.ceil(innerWidth / P); H = c.height = Math.ceil(innerHeight / P);
+    var n = Math.round(W * H / 260);
+    flocken = [];
+    for (var i = 0; i < n; i++) flocken.push({ x: Math.random() * W, y: Math.random() * H, v: .35 + Math.random() * .65, g: Math.random() < .2 ? 2 : 1 });
+  }
+  mass(); addEventListener('resize', mass);
+  setInterval(function () {               // 10 Bilder pro Sekunde: ruckelt absichtlich leicht, wie früher
+    x.clearRect(0, 0, W, H); x.fillStyle = '#fff';
+    flocken.forEach(function (f) {
+      f.y += f.v; f.x += Math.random() < .2 ? (Math.random() < .5 ? -1 : 1) : 0;
+      if (f.y > H) { f.y = -2; f.x = Math.random() * W; }
+      x.fillRect(Math.round(f.x), Math.round(f.y), f.g, f.g);
+    });
+  }, 100);
 })();
 </script>
 </body>
