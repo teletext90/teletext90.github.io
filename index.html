@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>teletext90 – Links</title>
-<meta name="description" content="teletext90 auf TikTok, YouTube und Instagram: kurze Gedankenexperimente im Low-Poly-Look der 90er.">
+<meta name="description" content="teletext90 auf TikTok, YouTube und Instagram: Geschichten mit Ecken und Kanten, im Low-Poly-Look der 90er.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="teletext90">
 <meta property="og:title" content="teletext90 – Links">
-<meta property="og:description" content="Was wäre, wenn …? TikTok · YouTube · Instagram">
+<meta property="og:description" content="Geschichten mit Ecken und Kanten. TikTok · YouTube · Instagram">
 <meta property="og:url" content="https://teletext90.github.io/">
 <meta property="og:image" content="https://teletext90.github.io/vorschau_1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -61,17 +61,21 @@
   @keyframes licht { 50% { opacity: .25; text-shadow: none; } }
   #schnee { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
   @media (prefers-reduced-motion: reduce) { #kette span { animation: none; } #schnee { display: none; } }
+  /* der Name wechselt ständig die Farbe, Buchstabe für Buchstabe versetzt (ohne Blau: auf Schwarz unlesbar) */
+  #name span { color: #0ff; animation: bunt 3.6s steps(1) infinite; }
+  @keyframes bunt { 0% { color: #0ff; } 16.6% { color: #0f0; } 33.3% { color: #ff0; } 50% { color: #f00; } 66.6% { color: #f0f; } 83.3% { color: #fff; } }
+  @media (prefers-reduced-motion: reduce) { #name span { animation: none; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="l"><span>P101</span> <span class="fc">TELETEXT90</span>     <span id="hz" class="fy" aria-hidden="true">        </span></div>
+  <div class="l"><span>P101</span> <span id="name" aria-label="TELETEXT90"><span aria-hidden="true" style="animation-delay:-0.0s">T</span><span aria-hidden="true" style="animation-delay:-0.3s">E</span><span aria-hidden="true" style="animation-delay:-0.6s">L</span><span aria-hidden="true" style="animation-delay:-0.9s">E</span><span aria-hidden="true" style="animation-delay:-1.2s">T</span><span aria-hidden="true" style="animation-delay:-1.5s">E</span><span aria-hidden="true" style="animation-delay:-1.8s">X</span><span aria-hidden="true" style="animation-delay:-2.1s">T</span><span aria-hidden="true" style="animation-delay:-2.4s">9</span><span aria-hidden="true" style="animation-delay:-2.7s">0</span></span>     <span id="hz" class="fy" aria-hidden="true">        </span></div>
   <h1><img class="logo" src="profilbild_t90.png" width="1024" height="1024" alt="teletext90"></h1>
   <div class="l" id="kette" aria-hidden="true"> <span class="fr">■</span> <span class="fg">■</span> <span class="fy">■</span> <span class="fc">■</span> <span class="fm">■</span> <span class="fr">■</span> <span class="fg">■</span> <span class="fy">■</span> <span class="fc">■</span> <span class="fm">■</span> <span class="fr">■</span> <span class="fg">■</span> <span class="fy">■</span> </div>
   <canvas id="schnee" hidden aria-hidden="true"></canvas>
-  <div class="l fc"> Was wäre, wenn …?</div>
-  <div class="l"> Gedankenexperimente im</div>
-  <div class="l"> Low-Poly-Look der 90er.</div>
+  <div class="l fc"> Geschichten mit Ecken</div>
+  <div class="l fc"> und Kanten.</div>
+  <div class="l"> Im Low-Poly-Look der 90er.</div>
   <div class="l"> </div>
 
   <a class="blk bc fk" href="https://www.tiktok.com/@teletext90" target="_blank" rel="noopener">
