@@ -27,12 +27,13 @@
     padding: max(10px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
     font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Roboto Mono", Menlo, "Courier New", monospace;
     font-weight: 700;
-    font-size: min(5.6vw, 28px);         /* 28 Zeichen passen auf die Handybreite */
+    /* 28 Zeichen passen auf die Handybreite; am Rechner wächst die Seite mit der Bildschirmhöhe */
+    font-size: max(16px, min(5.6vw, 3.4vh));
     line-height: 1.2;
     text-shadow: 0 0 .09em currentColor;
     -webkit-text-size-adjust: 100%;
   }
-  main { width: 28ch; max-width: 100%; }
+  main { width: 28ch; max-width: 100%; margin: auto; }
   .l { display: block; margin: 0; height: 1.2em; font: inherit; white-space: pre; overflow: hidden; }
   .dh { height: 2.4em; }
   .dh > span { display: inline-block; transform: scaleY(2); transform-origin: 0 0; }
@@ -107,7 +108,7 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   c.hidden = false;
   function mass() {                       // grobes Raster, damit der Schnee wie Blockgrafik fällt
-    P = Math.max(4, Math.round(innerWidth / 90));
+    P = Math.max(4, Math.round(parseFloat(getComputedStyle(document.body).fontSize) / 4));
     W = c.width = Math.ceil(innerWidth / P); H = c.height = Math.ceil(innerHeight / P);
     var n = Math.round(W * H / 260);
     flocken = [];
